@@ -14,7 +14,13 @@ keywords = ["korea", "b2b", "validation", "business-number", "vat", "business-da
 dependencies = []
 
 [project.scripts]
+kr-biz-check = "kr_biz_validator.cli:main"
 kr-biz-validator = "kr_biz_validator.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/eunbino/kr-biz-validator"
+Issues = "https://github.com/eunbino/kr-biz-validator/issues"
+Changelog = "https://github.com/eunbino/kr-biz-validator/releases"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]

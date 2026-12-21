@@ -42,7 +42,7 @@ def _read_text(path: str) -> str:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="kr-biz-validator",
+        prog="kr-biz-check",
         description="한국 B2B 데이터 검증·정규화 도구 (사업자등록번호, 회사명, 부가세, 영업일).",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")

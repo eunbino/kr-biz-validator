@@ -1,4 +1,4 @@
-"""Korean Business Registration Number (사업자등록번호) validation."""
+"""Korean Business Registration Number validation."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ from dataclasses import dataclass
 _WEIGHTS = (1, 3, 7, 1, 3, 7, 1, 3, 5)
 
 REASON_LABELS = {
-    "length": "10자리 숫자가 아닙니다",
-    "all_zeros": "모두 0인 번호는 사용하지 않습니다",
-    "checksum": "검사 숫자가 맞지 않습니다",
+    "length": "not 10 digits",
+    "all_zeros": "all-zero numbers are not used",
+    "checksum": "check digit does not match",
 }
 
 
@@ -37,7 +37,7 @@ class BusinessNumberResult:
 def extract_digits(value: str) -> str:
     """Keep only digits. Raises TypeError for non-string input."""
     if not isinstance(value, str):
-        raise TypeError("사업자등록번호는 문자열로 전달해야 합니다")
+        raise TypeError("business registration numbers must be passed as strings")
     return re.sub(r"\D", "", value)
 
 
@@ -49,7 +49,7 @@ def checksum_digit(first_nine: str) -> int:
     ``(10 - total % 10) % 10``.
     """
     if not re.fullmatch(r"\d{9}", first_nine):
-        raise ValueError("앞 9자리 숫자가 필요합니다")
+        raise ValueError("the first 9 digits are required")
     total = sum(int(digit) * weight for digit, weight in zip(first_nine, _WEIGHTS))
     total += (int(first_nine[8]) * 5) // 10
     return (10 - total % 10) % 10
@@ -59,7 +59,7 @@ def format_business_number(value: str) -> str:
     """Format 10 digits as ``XXX-XX-XXXXX``. Raises ValueError otherwise."""
     digits = extract_digits(value)
     if len(digits) != 10:
-        raise ValueError(f"10자리 숫자가 필요합니다: {value!r}")
+        raise ValueError(f"10 digits are required: {value!r}")
     return f"{digits[:3]}-{digits[3:5]}-{digits[5:]}"
 
 

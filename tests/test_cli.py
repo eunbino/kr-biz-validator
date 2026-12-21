@@ -16,14 +16,14 @@ def test_brn_valid(capsys):
     captured = capsys.readouterr()
     assert code == 0
     assert "124-81-00998" in captured.out
-    assert "유효" in captured.out
+    assert "valid" in captured.out
 
 
 def test_brn_invalid_exits_one(capsys):
     code = main(["brn", "123-45-67890"])
     captured = capsys.readouterr()
     assert code == 1
-    assert "무효" in captured.out
+    assert "invalid" in captured.out
 
 
 def test_brn_json(capsys):
@@ -68,7 +68,7 @@ def test_vat_estimate_to_base(capsys):
     code = main(["vat", "estimate-to-base", "180,000,000원"])
     out = capsys.readouterr().out.strip()
     assert code == 0
-    assert out == "198,000,000원"
+    assert out == "198,000,000 KRW"
 
 
 def test_vat_base_to_estimate_json(capsys):
@@ -82,7 +82,7 @@ def test_vat_split(capsys):
     code = main(["vat", "split", "198000000"])
     out = capsys.readouterr().out.splitlines()
     assert code == 0
-    assert out == ["공급가액: 180,000,000원", "부가가치세: 18,000,000원", "합계: 198,000,000원"]
+    assert out == ["Supply amount: 180,000,000 KRW", "VAT: 18,000,000 KRW", "Total: 198,000,000 KRW"]
 
 
 def test_vat_invalid_amount_returns_two(capsys):
@@ -96,7 +96,7 @@ def test_dday_text(capsys):
     code = main(["dday", "2026-12-29", "--from", "2026-12-21"])
     out = capsys.readouterr().out.strip()
     assert code == 0
-    assert out == "D-8 (영업일 기준 5일 남음)"
+    assert out == "D-8 (5 business days left)"
 
 
 def test_dday_json(capsys):
@@ -113,14 +113,14 @@ def test_dday_custom_holidays(capsys):
     )
     out = capsys.readouterr().out.strip()
     assert code == 0
-    assert out == "D-1 (영업일 기준 남은 일 없음)"
+    assert out == "D-1 (no business days left)"
 
 
 def test_dday_uncovered_year_returns_two(capsys):
     code = main(["dday", "2028-01-03", "--from", "2027-12-30"])
     captured = capsys.readouterr()
     assert code == 2
-    assert "공휴일" in captured.err
+    assert "holiday" in captured.err
 
 
 def test_invalid_date_argument_exits_two():

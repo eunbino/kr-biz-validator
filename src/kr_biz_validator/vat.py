@@ -1,4 +1,4 @@
-"""VAT and estimated price (추정가격) <-> base amount (기초금액) conversions."""
+"""VAT and estimated price <-> base amount conversions."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ class VatBreakdown:
 def _to_won(value: MoneyInput) -> int:
     """Convert int, Decimal or numeric string to an integer won amount."""
     if isinstance(value, bool):
-        raise TypeError("bool은 금액으로 사용할 수 없습니다")
+        raise TypeError("bool cannot be used as an amount")
     if isinstance(value, int):
         amount = Decimal(value)
     elif isinstance(value, Decimal):
@@ -41,17 +41,17 @@ def _to_won(value: MoneyInput) -> int:
         if cleaned.endswith("원"):
             cleaned = cleaned[:-1]
         if not cleaned or not _AMOUNT_STRING_RE.fullmatch(cleaned):
-            raise ValueError(f"금액 문자열을 해석하지 못했습니다: {value!r}")
+            raise ValueError(f"could not parse amount string: {value!r}")
         amount = Decimal(cleaned)
     else:
-        raise TypeError("금액은 int, Decimal, str(예: '198,000,000원') 중 하나여야 합니다")
+        raise TypeError("amount must be int, Decimal or str (e.g. '198,000,000원')")
 
     if not amount.is_finite():
-        raise ValueError("유한한 금액이 아닙니다")
+        raise ValueError("amount is not finite")
     if amount != amount.to_integral_value():
-        raise ValueError(f"원 단위 미만의 금액입니다: {value!r}")
+        raise ValueError(f"amount is below 1 KRW: {value!r}")
     if amount < 0:
-        raise ValueError(f"음수 금액은 지원하지 않습니다: {value!r}")
+        raise ValueError(f"negative amounts are not supported: {value!r}")
     return int(amount)
 
 
@@ -60,30 +60,30 @@ def _round_won(value: Decimal) -> int:
 
 
 def vat_amount(supply_krw: MoneyInput) -> int:
-    """공급가액의 부가가치세 10% (원 단위 반올림)."""
+    """10% VAT on a supply amount, rounded to the won."""
     supply = _to_won(supply_krw)
     return _round_won(Decimal(supply) * _VAT_RATE)
 
 
 def total_with_vat(supply_krw: MoneyInput) -> int:
-    """공급가액 + 부가가치세."""
+    """Supply amount plus VAT."""
     supply = _to_won(supply_krw)
     return supply + vat_amount(supply)
 
 
 def base_amount_from_estimate(estimate_krw: MoneyInput) -> int:
-    """기초금액(부가가치세 포함) = 추정가격 × 1.1, 원 단위 반올림."""
+    """Base amount (VAT included) = estimated price x 1.1, rounded to the won."""
     return total_with_vat(estimate_krw)
 
 
 def supply_from_total(total_krw: MoneyInput) -> int:
-    """총액(부가가치세 포함)에서 공급가액을 역산. 총액 ÷ 1.1 반올림."""
+    """Supply amount from a VAT-inclusive total: total / 1.1, rounded."""
     total = _to_won(total_krw)
     return _round_won(Decimal(total) / _BASE_MULTIPLIER)
 
 
 def estimate_from_base_amount(base_amount_krw: MoneyInput) -> int:
-    """기초금액에서 추정가격(부가가치세 제외)을 역산."""
+    """Estimated price (VAT excluded) from a base amount."""
     return supply_from_total(base_amount_krw)
 
 

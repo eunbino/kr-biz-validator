@@ -23,7 +23,7 @@ _EDGE_TRIM_RE = re.compile(r"^[\s·.,\-_/]+|[\s·.,\-_/]+$")
 
 def _nfkc(name: str) -> str:
     if not isinstance(name, str):
-        raise TypeError("회사명은 문자열로 전달해야 합니다")
+        raise TypeError("company names must be passed as strings")
     return unicodedata.normalize("NFKC", name)
 
 

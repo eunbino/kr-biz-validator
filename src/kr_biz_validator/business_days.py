@@ -22,8 +22,8 @@ def _require_year(day: date, custom: frozenset[date] | None) -> None:
     if custom is None and day.year not in COVERED_YEARS:
         low, high = min(COVERED_YEARS), max(COVERED_YEARS)
         raise HolidayDataError(
-            f"{day.year}년은 내장 공휴일 데이터 범위({low}-{high}) 밖입니다. "
-            "holidays 인자로 해당 연도 공휴일을 직접 전달하세요."
+            f"The year {day.year} is outside the bundled holiday data range ({low}-{high}). "
+            "Pass that year's holidays explicitly via the holidays argument."
         )
 
 
@@ -60,7 +60,7 @@ def add_business_days(
     it is a weekend. The start date itself is never counted.
     """
     if isinstance(days, bool) or not isinstance(days, int):
-        raise TypeError("days는 정수여야 합니다")
+        raise TypeError("days must be an int")
     if days == 0:
         return start
     custom = _normalize_holidays(holidays)

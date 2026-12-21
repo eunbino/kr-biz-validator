@@ -13,11 +13,9 @@ Zero runtime dependencies — standard library only. No external API calls.
 
 ```bash
 pip install .
-kr-biz-check brn 124-81-00998                      # 124-81-00998 유효
-kr-biz-check dday 2026-12-29 --from 2026-12-21      # D-8 (영업일 기준 5일 남음)
+kr-biz-check brn 124-81-00998                      # 124-81-00998 valid
+kr-biz-check dday 2026-12-29 --from 2026-12-21      # D-8 (5 business days left)
 ```
-
-(CLI text output is Korean.)
 
 ## API
 
@@ -125,7 +123,7 @@ kr-biz-check dday 2027-01-08 --from 2026-12-21 --json
 
 Exit codes: `0` ok, `1` invalid business number, `2` argument / file / amount /
 holiday-data error. `kr-biz-validator` remains as an alias for the old script
-name. Sample output is in the [Korean README](README.ko.md#cli).
+name. Add `--json` to any command for machine-readable output.
 
 ## Built-in public holidays
 

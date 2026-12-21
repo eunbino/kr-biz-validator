@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kr-biz-validator"
+version = "0.1.0"
+description = "Validation and normalization helpers for Korean B2B data: business numbers, company names, VAT amounts and business days"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "eunbino", email = "bidscope.kr@gmail.com" }]
+keywords = ["korea", "b2b", "validation", "business-number", "vat", "business-days", "cli"]
+dependencies = []
+
+[project.scripts]
+kr-biz-validator = "kr_biz_validator.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]

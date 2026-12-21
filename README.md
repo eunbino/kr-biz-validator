@@ -1,6 +1,5 @@
 # kr-biz-validator
 
-[Korean](README.ko.md)
 
 A small Python package for the four chores you rewrite for every Korean B2B
 vendor list or bid spreadsheet:
